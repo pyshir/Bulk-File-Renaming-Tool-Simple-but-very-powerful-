@@ -1,255 +1,210 @@
-# Bulk File Renaming Tool 🔄
+# 📁 Bulk File Renamer
 
-**Author:** pyShir | **WhatsApp:** 8801309495010
+**Author:** pyShir  
+**WhatsApp:** +8801309495010
 
-A powerful command-line tool that lets you rename files in bulk — add prefixes, suffixes, serial numbers, or rename by extension filter, all with a preview and automatic CSV backup before any changes are made.
+A Python-based command-line application that allows users to rename multiple files at once. It provides several renaming options, including bulk renaming, adding prefixes, adding suffixes, inserting serial numbers, and renaming files based on their extensions.
 
----
-
-## 📋 Table of Contents
-
-- [Features](#-features)
-- [Project Structure](#-project-structure)
-- [Requirements](#-requirements)
-- [Installation](#-installation)
-- [Usage](#-usage)
-- [Menu Options Explained](#-menu-options-explained)
-- [How It Works](#-how-it-works)
-- [Backup System](#-backup-system)
-- [Folder Setup](#-folder-setup)
-- [Example Workflow](#-example-workflow)
-- [Contributing](#-contributing)
-- [License](#-license)
-
----
+The application also includes a preview system and backup functionality to make file renaming safer and easier.
 
 ## ✨ Features
 
-- **5 Renaming Modes** — Bulk serial renaming, prefix, suffix, serial number with base name, and extension-filtered renaming.
-- **Preview Before Apply** — See a full `old_file -> new_file` mapping before anything changes.
-- **Automatic CSV Backup** — Every rename operation creates a timestamped CSV log in the `backup` folder.
-- **Duplicate Name Handling** — Automatically appends `_duplicate_name` when a target filename already exists.
-- **Extension Filter** — Target only specific file types (`.jpg`, `.png`, `.pdf`, etc.) before choosing a rename mode.
-- **Skip & Fail Reporting** — Clear summary of renamed, skipped, and failed files.
+- **Bulk File Renaming:** Rename multiple files at once.
+- **Add Prefix:** Add a custom prefix to filenames.
+- **Add Suffix:** Add a custom suffix to filenames.
+- **Serial Numbering:** Rename files with sequential numbers starting from a user-defined number.
+- **Extension Filtering:** Select files based on their extensions before renaming.
+- **Preview Before Renaming:** View old and new filenames before applying changes.
+- **Backup Support:** Create a backup of renaming information before modifying files.
+- **Success Report:** Display renaming results and identify failed operations.
 
----
+## 🛠️ Technologies Used
 
-## 📁 Project Structure
+- Python 3
+- Python Standard Library
+- Modular Programming
 
-Bulk_File_Renaming_Tool/
+## 📂 Project Structure
+
+```text
+Bulk-File-Renamer/
 │
-├── main.py          # CLI entry point and menu system
-├── renamer.py       # File loading, name generation, and renaming logic
-├── preview.py       # Preview display and success/error messages
-├── backup.py        # CSV backup creation
-├── tools.py         # Shared helper utilities
+├── main.py
+├── backup.py
+├── preview.py
+├── renamer.py
+│
 └── README.md
+```
 
----
+## 🚀 Getting Started
 
-## ⚙️ Requirements
+### Prerequisites
 
-- **Python 3.6+**
-- Standard library only — `glob`, `csv`, `os`, `datetime`, `pathlib`, `tools`
-- No third-party packages required ✅
+Make sure Python 3 is installed.
 
----
+```bash
+python --version
+```
 
-## 🚀 Installation
+### Installation
 
-1. **Clone or download** the project files into a folder named `Bulk_File_Renaming_Tool`.
+1. Clone the repository:
 
-2. **Ensure the expected folder structure exists:**
+```bash
+git clone https://github.com/your-username/Bulk-File-Renamer.git
+```
 
-Main_folder/
-└── Bulk_File_Renaming_Tool/
-    ├── main.py
-    ├── renamer.py
-    ├── preview.py
-    ├── backup.py
-    ├── tools.py
-    ├── backup/            ← auto-created backup CSVs live here
-    └── <your target folders>/
-        ├── images/
-        └── documents/
+2. Navigate to the project directory:
 
-> **Note:** The tool looks for target folders inside `Main_folder/Bulk_File_Renaming_Tool/`. Create your working folder (e.g., `images`) there and place the files you want to rename inside it.
+```bash
+cd Bulk-File-Renamer
+```
 
-3. **Create the backup folder** (if it does not exist):
+3. Run the application:
 
-mkdir -p Main_folder/Bulk_File_Renaming_Tool/backup
-
-4. **Run the tool:**
-
+```bash
 python main.py
+```
 
----
+## 📖 How to Use
 
-## 🖥️ Usage
+After running the application, an interactive menu will appear.
 
-When you run `main.py`, you are presented with a CLI menu:
+### Main Menu
 
+```text
 1. Bulk File Renaming
 2. Add Prefix and Rename
 3. Add Suffix and Rename
 4. Add Serial Number and Rename
 5. Rename by Extension Filter
+```
 
-Choose an option, enter the required inputs, review the preview, and confirm with `y` to proceed.
+### 1. Bulk File Renaming
 
----
+Rename all files inside a selected folder using the application's default serial-number-based renaming logic.
 
-## 📖 Menu Options Explained
+### 2. Add Prefix and Rename
 
-### 1️⃣ Bulk File Renaming
-Renames **all files** in the folder to a sequential naming scheme:
+Add a custom prefix to the beginning of every filename.
 
-image_00001.jpg
-image_00002.jpg
-image_00003.jpg
+**Example:**
 
-- **Input required:** Folder name
-- **Best for:** Numbering a folder of unsorted files.
+```text
+Before:
+photo.jpg
+document.pdf
+video.mp4
 
----
+Prefix: New_
 
-### 2️⃣ Add Prefix and Rename
-Adds a user-defined prefix to the beginning of every filename.
+After:
+New_photo.jpg
+New_document.pdf
+New_video.mp4
+```
 
-photo.jpg  →  holiday_photo.jpg
+### 3. Add Suffix and Rename
 
-- **Input required:** Prefix, folder name
+Add a custom suffix to the end of every filename while preserving its extension.
 
----
+**Example:**
 
-### 3️⃣ Add Suffix and Rename
-Adds a user-defined suffix before the file extension.
+```text
+Before:
+photo.jpg
+document.pdf
 
-report.pdf  →  report_final.pdf
+Suffix: _backup
 
-- **Input required:** Suffix, folder name
+After:
+photo_backup.jpg
+document_backup.pdf
+```
 
----
+### 4. Add Serial Number and Rename
 
-### 4️⃣ Add Serial Number and Rename
-Keeps the original filename and appends a sequential serial number.
+Rename files using sequential numbers, starting from a number provided by the user.
 
-document.docx  →  document_00001.docx
+**Example:**
 
-- **Input required:** Starting serial number, folder name
-- **Best for:** Keeping original names while enforcing ordering.
+```text
+Starting Serial Number: 1
 
----
+Before:
+photo.jpg
+document.pdf
+video.mp4
 
-### 5️⃣ Rename by Extension Filter
-First choose a file extension to filter, then pick a rename mode from options 1–4.
+After:
+1.jpg
+2.pdf
+3.mp4
+```
 
-Available extensions:
-1. .jpg
-2. .png
-3. jpeg
-4. .xjpg
-5. .pdf
+### 5. Rename by Extension Filter
 
-- **Input required:** Extension selection, folder name, and a sub-selection of rename mode.
-- **Best for:** Renaming only images or only PDFs in a mixed folder.
+Filter files according to their extensions and choose a renaming operation.
 
----
+Available operations:
 
-## 🧠 How It Works
+- Bulk File Renaming
+- Add Prefix and Rename
+- Add Suffix and Rename
+- Add Serial Number and Rename
+
+## 🔒 Safety Features
+
+Before renaming files, the application:
+
+1. Generates a preview of proposed filename changes.
+2. Asks the user for confirmation.
+3. Creates a backup of renaming information.
+4. Executes the renaming operation.
+5. Displays a report of successful and failed operations.
+
+**Note:** Always keep a separate copy of important files before performing bulk renaming operations.
+
+## 🧩 Module Description
 
 | Module | Responsibility |
-|--------|----------------|
-| `main.py` | Presents the CLI menu and routes user choices to the correct function. |
-| `renamer.py` | Loads files via `glob`, generates the `{old: new}` mapping, and performs `os.rename`. |
-| `preview.py` | Displays the formatted preview and final summary messages. |
-| `backup.py` | Writes a timestamped CSV of every rename mapping before execution. |
-| `tools.py` | Shared helpers: path builders, dictionary formatting, and list printing. |
+|---|---|
+| `main.py` | Controls application workflow and user interaction |
+| `renamer.py` | Loads files, generates new filenames, and performs renaming |
+| `preview.py` | Displays file previews and operation results |
+| `backup.py` | Handles backup creation |
 
-**Rename flow:**
+## 🎯 Project Goals
 
-Select mode → Load files → Generate mapping → Preview → Confirm
-    → Backup to CSV → Rename → Success summary
+The main goal of this project is to simplify repetitive file-renaming tasks through an interactive command-line interface.
 
----
+It demonstrates practical Python programming concepts such as:
 
-## 💾 Backup System
+- Functions and modules
+- File handling
+- Conditional statements
+- Loops
+- User input handling
+- Dictionaries
+- Modular code organization
 
-Before any file is renamed, a CSV backup is created automatically:
+## 🔮 Future Improvements
 
-**Location:** `Main_folder/Bulk_File_Renaming_Tool/backup/`
+- Graphical User Interface (GUI)
+- Undo and restore functionality
+- Custom filename patterns
+- Better duplicate filename handling
+- Advanced file filtering
+- Improved error handling and input validation
+- Recursive folder scanning
 
-**Filename format:** `DD_MM_YYYY_HH_MM_AM/PM.csv`
+## 👨‍💻 Author
 
-**Example:** `24_12_2024_14_30_PM.csv`
+**pyShir**
 
-**Contents:**
-
-Old File,New File
-photo1.jpg,image_00001.jpg
-photo2.jpg,image_00002.jpg
-
-This gives you a complete audit trail to reverse or verify any operation.
-
----
-
-## 📂 Folder Setup
-
-The tool uses a fixed relative path convention:
-
-Path('Main_folder') / 'Bulk_File_Renaming_Tool' / folder_name
-
-So if you type `images` as your folder name, the tool will look in:
-
-Main_folder/Bulk_File_Renaming_Tool/images/
-
-Make sure your working folder lives inside `Main_folder/Bulk_File_Renaming_Tool/`.
+WhatsApp: [+8801309495010](https://wa.me/8801309495010)
 
 ---
 
-## 🔁 Example Workflow
-
-**Goal:** Rename all `.jpg` files in the `images` folder with a `trip_` prefix.
-
-1. Place your `.jpg` files in `Main_folder/Bulk_File_Renaming_Tool/images/`
-2. Run `python main.py`
-3. Choose **`5`** (Rename by Extension Filter)
-4. Select **`1`** (`.jpg`)
-5. Enter folder name: `images`
-6. Choose **`2`** (Add Prefix)
-7. Enter prefix: `trip_`
-8. Review preview:
-
-beach.jpg      ->  trip_beach.jpg
-mountain.jpg   ->  trip_mountain.jpg
-sunset.jpg     ->  trip_sunset.jpg
-
-9. Confirm with `y`
-10. CSV backup created ✅ → Files renamed ✅ → Summary displayed ✅
-
----
-
-## 🤝 Contributing
-
-Contributions, bug reports, and feature suggestions are welcome!
-
-- Fork the repository
-- Create a feature branch (`git checkout -b feature/new-feature`)
-- Commit your changes (`git commit -m 'Add new feature'`)
-- Push to the branch (`git push origin feature/new-feature`)
-- Open a Pull Request
-
-For direct inquiries, reach out on WhatsApp: **8801309495010**
-
----
-
-## 📄 License
-
-This project is provided as-is for personal and educational use.  
-Author: **pyShir** — WhatsApp: **8801309495010**
-
----
-
-<p align="center">
-  Made with ❤️ by <b>pyShir</b>
-</p>
+⭐ If you find this project useful, consider giving it a star!
